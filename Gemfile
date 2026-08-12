@@ -45,7 +45,7 @@ group :development, :test do
   gem "rubocop-rspec", "~> 3.3", require: false
 
   gem "factory_bot_rails", "~> 6.4"
-  gem "rspec-rails", "~> 7.1"
+  gem "rspec-rails", "~> 8.0"
   gem "shoulda-matchers", "~> 6.4"
   gem "webmock", "~> 3.24"
 end
