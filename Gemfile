@@ -20,7 +20,7 @@ gem "thruster", require: false
 # Background jobs + scheduling
 gem "connection_pool", "< 3.0"
 gem "redis", "~> 5.3"
-gem "sidekiq", "~> 7.3"
+gem "sidekiq", "~> 8.0"
 gem "sidekiq-cron", "~> 2.0"
 
 # External API clients
