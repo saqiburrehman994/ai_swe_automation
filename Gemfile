@@ -25,7 +25,7 @@ gem "sidekiq-cron", "~> 2.0"
 
 # External API clients
 gem "httparty", "~> 0.22"
-gem "octokit", "~> 9.1"
+gem "octokit", "~> 10.0"
 
 # Authentication
 gem "bcrypt", "~> 3.1.20"
