@@ -1,0 +1,19 @@
+#!/usr/bin/env ruby
+require "rubygems"
+require "bundler/setup"
+
+# explicit rubocop config increases performance slightly while avoiding config confusion.
+ARGV.unshift("--config", File.expand_path("../.rubocop.yml", __dir__))
+
+# Always scope to this app's own source paths (rather than relying on
+# AllCops:Exclude to skip storage/workspaces/, which holds cloned user repos
+# — Git::WorkspaceManager — with their own unrelated .rubocop.yml, possibly
+# referencing gems this app doesn't have). RuboCop's directory walk visits
+# every subdirectory doing file-type detection before Exclude filtering
+# ever applies, so Exclude alone can't reliably skip that tree; never
+# asking it to walk from "." sidesteps the problem entirely. Any extra
+# paths/flags passed on the command line (e.g. a single file to lint) are
+# simply scanned in addition to these.
+ARGV.push("app", "bin", "config", "db", "lib", "spec", "Gemfile", "Rakefile")
+
+load Gem.bin_path("rubocop", "rubocop")

@@ -1,0 +1,20 @@
+<% content_for :title, "Select ClickUp space" %>
+
+<h1>Select a project/space</h1>
+
+<p>Workspace: <strong><%= @automation_config.clickup_workspace_name %></strong></p>
+
+<% if @spaces.empty? %>
+  <p>No spaces found in this workspace.</p>
+<% else %>
+  <ul>
+    <% @spaces.each do |space| %>
+      <li>
+        <%= button_to space[:name], update_space_settings_automation_config_path,
+                       method: :patch, params: { clickup_space_id: space[:id] }, class: "nav-link-button" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>

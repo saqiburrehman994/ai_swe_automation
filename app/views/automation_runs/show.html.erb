@@ -1,0 +1,63 @@
+<% content_for :title, "Automation Run ##{@automation_run.id}" %>
+
+<p><%= link_to "← All runs", automation_runs_path %></p>
+
+<h1><%= @automation_run.clickup_task_name.presence || @automation_run.clickup_task_id %></h1>
+
+<p>
+  <span class="status-badge status-<%= @automation_run.status %>"><%= @automation_run.status %></span>
+  &middot; branch: <%= @automation_run.branch_name || "–" %>
+  &middot; retries: <%= @automation_run.retry_count %>
+</p>
+
+<% if (pr_url = safe_pr_url(@automation_run)) %>
+  <p><%= link_to "View Pull Request", pr_url, target: "_blank", rel: "noopener" %></p>
+<% end %>
+
+<% if @automation_run.error_message.present? %>
+  <p class="log-level-error"><strong>Error:</strong> <%= @automation_run.error_message %></p>
+<% end %>
+
+<h2>Execution Log</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Time</th>
+      <th>Step</th>
+      <th>Level</th>
+      <th>Message</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @execution_logs.each do |log| %>
+      <tr class="log-level-<%= log.level %>">
+        <td><%= log.occurred_at.strftime("%Y-%m-%d %H:%M:%S") %></td>
+        <td><%= log.step %></td>
+        <td><%= log.level %></td>
+        <td><%= log.message %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Retry / Quality Check History</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Attempt</th>
+      <th>Check</th>
+      <th>Passed</th>
+      <th>Output</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @retry_attempts.each do |attempt| %>
+      <tr>
+        <td><%= attempt.attempt_number %></td>
+        <td><%= attempt.check_type %></td>
+        <td><%= attempt.passed? ? "✅" : "❌" %></td>
+        <td><pre><%= truncate(attempt.output.to_s, length: 500) %></pre></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

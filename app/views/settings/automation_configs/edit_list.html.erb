@@ -1,0 +1,20 @@
+<% content_for :title, "Select ClickUp list" %>
+
+<h1>Select a list</h1>
+
+<p>Project: <strong><%= @automation_config.clickup_folder_name %></strong></p>
+
+<% if @lists.empty? %>
+  <p>No lists found in this space.</p>
+<% else %>
+  <ul>
+    <% @lists.each do |list| %>
+      <li>
+        <%= button_to list[:name], update_list_settings_automation_config_path,
+                       method: :patch, params: { clickup_list_id: list[:id] }, class: "nav-link-button" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>

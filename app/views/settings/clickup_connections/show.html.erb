@@ -1,0 +1,25 @@
+<% content_for :title, "ClickUp connection" %>
+
+<h1>ClickUp</h1>
+
+<% if @clickup_connection %>
+  <p>
+    Connected as <strong><%= @clickup_connection.clickup_username %></strong>
+    <span class="status-badge status-<%= @clickup_connection.status %>"><%= @clickup_connection.status.humanize %></span>
+  </p>
+
+  <% if @clickup_connection.needs_reconnect? %>
+    <p>ClickUp access was revoked or expired. Reconnect to continue automating.</p>
+  <% end %>
+
+  <p>
+    <%= link_to "Reconnect", authorize_settings_clickup_connection_path %>
+    &middot;
+    <%= button_to "Disconnect", settings_clickup_connection_path, method: :delete, class: "nav-link-button" %>
+  </p>
+<% else %>
+  <p>Connect your ClickUp account to select a workspace, space, and list for automation.</p>
+  <%= link_to "Connect ClickUp", authorize_settings_clickup_connection_path, class: "button" %>
+<% end %>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>

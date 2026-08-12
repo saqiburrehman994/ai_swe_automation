@@ -1,0 +1,25 @@
+<% content_for :title, "Select ClickUp project" %>
+
+<h1>Select a project</h1>
+
+<p>Space: <strong><%= @automation_config.clickup_space_name %></strong></p>
+
+<% if @folders.empty? %>
+  <p>No projects (folders) found in this space.</p>
+<% else %>
+  <ul>
+    <% @folders.each do |folder| %>
+      <li>
+        <%= button_to folder[:name], update_project_settings_automation_config_path,
+                       method: :patch, params: { clickup_folder_id: folder[:id] }, class: "nav-link-button" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p>
+  <%= button_to "No project — lists are directly in this space", update_project_settings_automation_config_path,
+                 method: :patch, params: { clickup_folder_id: "none" }, class: "nav-link-button" %>
+</p>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>

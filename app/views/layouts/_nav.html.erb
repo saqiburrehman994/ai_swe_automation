@@ -1,0 +1,12 @@
+<nav class="nav">
+  <%= link_to "AI SWE Automation", root_path, class: "nav-brand" %>
+
+  <% if current_user %>
+    <span class="nav-links">
+      <%= link_to "Runs", automation_runs_path %>
+      <%= link_to "Settings", settings_automation_config_path %>
+      <span class="nav-user"><%= current_user.email %></span>
+      <%= button_to "Sign out", session_path, method: :delete, class: "nav-link-button" %>
+    </span>
+  <% end %>
+</nav>

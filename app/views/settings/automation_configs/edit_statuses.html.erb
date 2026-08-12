@@ -1,0 +1,57 @@
+<% content_for :title, "Configure automation" %>
+
+<h1>Configure automation</h1>
+
+<p>List: <strong><%= @automation_config.clickup_list_name %></strong></p>
+
+<% if @automation_config.errors.any? %>
+  <ul class="form-errors">
+    <% @automation_config.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @automation_config, url: update_statuses_settings_automation_config_path, method: :patch do |form| %>
+  <fieldset>
+    <legend>Statuses</legend>
+    <p>
+      <%= form.label :clickup_ready_status, "Ready / to-do status" %><br>
+      <%= form.select :clickup_ready_status, @statuses, selected: @automation_config.clickup_ready_status %>
+    </p>
+    <p>
+      <%= form.label :clickup_in_review_status, "In-review status" %><br>
+      <%= form.select :clickup_in_review_status, @statuses, selected: @automation_config.clickup_in_review_status %>
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Safety</legend>
+    <p>
+      <%= form.label :clickup_needs_clarification_tags, "Tags that prevent automation (comma-separated)" %><br>
+      <%= form.text_field :clickup_needs_clarification_tags, size: 50 %>
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>PR link delivery</legend>
+    <p>
+      <%= form.label :clickup_pr_link_mode_comment, "Comment" do %>
+        <%= form.radio_button :clickup_pr_link_mode, "comment" %> Comment on the task
+      <% end %>
+    </p>
+    <p>
+      <%= form.label :clickup_pr_link_mode_custom_field, "Custom field" do %>
+        <%= form.radio_button :clickup_pr_link_mode, "custom_field" %> Set a custom field
+      <% end %>
+    </p>
+    <p>
+      <%= form.label :clickup_pr_link_custom_field_id, "Custom field ID (required if using a custom field)" %><br>
+      <%= form.text_field :clickup_pr_link_custom_field_id %>
+    </p>
+  </fieldset>
+
+  <p><%= form.submit "Save" %></p>
+<% end %>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>

@@ -1,0 +1,28 @@
+<% content_for :title, "Select repository" %>
+
+<h1>Select a repository</h1>
+
+<%= form_with url: edit_repo_settings_automation_config_path, method: :get do |form| %>
+  <p>
+    <%= form.label :q, "Search" %>
+    <%= form.text_field :q, value: @query %>
+    <%= form.submit "Search" %>
+  </p>
+<% end %>
+
+<% if @repos.empty? %>
+  <p>No repositories found<%= " matching \"#{@query}\"" if @query.present? %>.</p>
+<% else %>
+  <ul>
+    <% @repos.each do |repo| %>
+      <li>
+        <%= button_to repo.full_name, update_repo_settings_automation_config_path,
+                       method: :patch, params: { github_repo_full_name: repo.full_name },
+                       class: "nav-link-button" %>
+        <%= "(private)" if repo.private %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>

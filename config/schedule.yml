@@ -1,0 +1,4 @@
+scheduler_job:
+  cron: "*/<%= ENV.fetch('POLL_INTERVAL_MINUTES', 5) %> * * * *"
+  class: "SchedulerJob"
+  queue: scheduling

@@ -1,0 +1,121 @@
+plugins:
+  - rubocop-rails
+  - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+  Exclude:
+    - "bin/**/*"
+    - "db/schema.rb"
+    - "vendor/**/*"
+    - "spec/support/fixtures/**/*"
+    # Cloned user repo workspaces (Git::WorkspaceManager) — someone else's
+    # codebase, with its own gems/config, not this app's code.
+    - "storage/workspaces/**/*"
+
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+# This app deliberately uses ENV[] (not ENV.fetch) for optional config that
+# has meaningful nil/blank semantics, and ENV.fetch only for required vars.
+Style/FetchEnvVar:
+  Enabled: false
+
+Style/BlockComments:
+  Exclude:
+    - "spec/spec_helper.rb"
+
+RSpec/ContextWording:
+  Enabled: false
+
+# Real subprocess/tmpdir specs (git/repository_spec.rb) need instance
+# variables shared between an `around` block and examples.
+RSpec/InstanceVariable:
+  Enabled: false
+
+# `expect(...).to receive` reads more directly than the have_received/spy
+# indirection for simple one-off call assertions used throughout this suite.
+RSpec/MessageSpies:
+  Enabled: false
+
+RSpec/StubbedMock:
+  Enabled: false
+
+# Method/CLI-invoker doubles here intentionally aren't verified against a
+# real class (e.g. the injectable shell_runner has no fixed interface).
+RSpec/VerifiedDoubles:
+  Enabled: false
+
+Rails/SkipsModelValidations:
+  Exclude:
+    - "spec/**/*"
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "config/**/*"
+
+Metrics/MethodLength:
+  Max: 20
+
+# A create_table block with many columns reads as a flat, declarative list
+# — there's nothing to extract that would make a migration clearer.
+Metrics/AbcSize:
+  Exclude:
+    - "db/migrate/**/*"
+
+# AutomationOrchestrator is the single coordinator for a linear, many-step
+# workflow; it's already broken into small single-purpose private methods,
+# and splitting it into more classes to satisfy this metric would trade a
+# straightforward top-to-bottom read for indirection without a real benefit.
+# Settings::AutomationConfigsController is the multi-step setup wizard
+# (repo/branch/workspace/space/list/statuses) — one action per step, same
+# rationale.
+Metrics/ClassLength:
+  Exclude:
+    - "app/services/orchestration/automation_orchestrator.rb"
+    - "app/controllers/settings/automation_configs_controller.rb"
+
+RSpec/ExampleLength:
+  Max: 20
+
+RSpec/MultipleExpectations:
+  Max: 8
+
+RSpec/NestedGroups:
+  Max: 4
+
+# This app has no i18n setup (no locale files beyond Rails' defaults) and
+# isn't multi-language — flash/alert copy lives inline in controllers like
+# every other string in the codebase.
+Rails/I18nLocaleTexts:
+  Enabled: false
+
+# Github::PullRequestCreator's params mirror exactly what a PR needs
+# (branch/task/check results/diff summary/target repo+branch/client) —
+# bundling them into a struct would add a layer without a real benefit for
+# a single non-public call site.
+Metrics/ParameterLists:
+  Exclude:
+    - "app/services/github/pull_request_creator.rb"
+
+# Git::WorkspaceManager#clone_url is stubbed in specs to swap in a local
+# fixture repo path instead of a real GitHub URL — the object under test's
+# own git plumbing is exercised for real, only the remote it targets changes.
+RSpec/SubjectStub:
+  Exclude:
+    - "spec/services/git/workspace_manager_spec.rb"
+
+# Orchestrator specs cover connections/config for GitHub+ClickUp plus the
+# workflow doubles (repo, workspace manager, Claude invoker) — that's
+# inherent to testing a coordinator with this many collaborators.
+RSpec/MultipleMemoizedHelpers:
+  Max: 10

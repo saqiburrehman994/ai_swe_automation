@@ -1,0 +1,44 @@
+<% content_for :title, "Setup" %>
+
+<h1>Automation setup</h1>
+
+<ul class="progress-list">
+  <li class="<%= current_user.github_connection ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "GitHub connected", settings_github_connection_path %>
+  </li>
+  <li class="<%= @automation_config.github_selected? ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "Repository selected#{" (#{@automation_config.github_repo_full_name})" if @automation_config.github_selected?}", edit_repo_settings_automation_config_path %>
+  </li>
+  <li class="<%= @automation_config.github_base_branch.present? && @automation_config.github_selected? ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "Branch selected#{" (#{@automation_config.github_base_branch})" if @automation_config.github_selected?}", edit_branch_settings_automation_config_path %>
+  </li>
+  <li class="<%= current_user.clickup_connection ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "ClickUp connected", settings_clickup_connection_path %>
+  </li>
+  <li class="<%= @automation_config.clickup_workspace_id.present? ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "Workspace selected#{" (#{@automation_config.clickup_workspace_name})" if @automation_config.clickup_workspace_id.present?}", edit_workspace_settings_automation_config_path %>
+  </li>
+  <li class="<%= @automation_config.clickup_space_id.present? ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "Space selected#{" (#{@automation_config.clickup_space_name})" if @automation_config.clickup_space_id.present?}", edit_space_settings_automation_config_path %>
+  </li>
+  <li class="<%= @automation_config.clickup_folder_chosen? ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "Project selected#{" (#{@automation_config.clickup_folder_name})" if @automation_config.clickup_folder_chosen?}", edit_project_settings_automation_config_path %>
+  </li>
+  <li class="<%= @automation_config.clickup_selected? ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "List selected#{" (#{@automation_config.clickup_list_name})" if @automation_config.clickup_selected?}", edit_list_settings_automation_config_path %>
+  </li>
+  <li class="<%= @automation_config.clickup_selected? ? 'progress-done' : 'progress-pending' %>">
+    <%= link_to "Statuses & PR delivery configured", edit_statuses_settings_automation_config_path %>
+  </li>
+</ul>
+
+<% if @automation_config.complete? %>
+  <p>
+    Automation is currently
+    <strong><%= @automation_config.enabled? ? "enabled" : "disabled" %></strong>.
+  </p>
+  <%= button_to (@automation_config.enabled? ? "Disable automation" : "Enable automation"),
+                toggle_enabled_settings_automation_config_path, method: :patch, class: "button" %>
+<% else %>
+  <p>Complete every step above before automation can be enabled.</p>
+<% end %>

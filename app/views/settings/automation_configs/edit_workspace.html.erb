@@ -1,0 +1,18 @@
+<% content_for :title, "Select ClickUp workspace" %>
+
+<h1>Select a ClickUp workspace</h1>
+
+<% if @workspaces.empty? %>
+  <p>No workspaces found for this ClickUp account.</p>
+<% else %>
+  <ul>
+    <% @workspaces.each do |workspace| %>
+      <li>
+        <%= button_to workspace[:name], update_workspace_settings_automation_config_path,
+                       method: :patch, params: { clickup_workspace_id: workspace[:id] }, class: "nav-link-button" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>

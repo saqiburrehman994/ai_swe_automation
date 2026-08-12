@@ -1,0 +1,15 @@
+<% content_for :title, "Select base branch" %>
+
+<h1>Select the base branch</h1>
+
+<p>Repository: <strong><%= @automation_config.github_repo_full_name %></strong></p>
+
+<%= form_with url: update_branch_settings_automation_config_path, method: :patch do |form| %>
+  <p>
+    <%= form.label :github_base_branch, "Base branch" %><br>
+    <%= form.select :github_base_branch, @branches.map(&:name), selected: @automation_config.github_base_branch %>
+  </p>
+  <p><%= form.submit "Continue" %></p>
+<% end %>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>

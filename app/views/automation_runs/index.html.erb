@@ -1,0 +1,34 @@
+<% content_for :title, "Automation Runs" %>
+
+<h1>Automation Runs</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Status</th>
+      <th>Branch</th>
+      <th>PR</th>
+      <th>Retries</th>
+      <th>Started</th>
+      <th>Finished</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @automation_runs.each do |run| %>
+      <tr>
+        <td><%= link_to (run.clickup_task_name.presence || run.clickup_task_id), automation_run_path(run) %></td>
+        <td><span class="status-badge status-<%= run.status %>"><%= run.status %></span></td>
+        <td><%= run.branch_name %></td>
+        <td><%= link_to "PR", safe_pr_url(run), target: "_blank", rel: "noopener" if safe_pr_url(run) %></td>
+        <td><%= run.retry_count %></td>
+        <td><%= run.started_at&.strftime("%Y-%m-%d %H:%M") %></td>
+        <td><%= run.finished_at&.strftime("%Y-%m-%d %H:%M") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @automation_runs.empty? %>
+  <p>No automation runs yet.</p>
+<% end %>

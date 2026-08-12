@@ -1,0 +1,25 @@
+<% content_for :title, "GitHub connection" %>
+
+<h1>GitHub</h1>
+
+<% if @github_connection %>
+  <p>
+    Connected as <strong><%= @github_connection.github_login %></strong>
+    <span class="status-badge status-<%= @github_connection.status %>"><%= @github_connection.status.humanize %></span>
+  </p>
+
+  <% if @github_connection.needs_reconnect? %>
+    <p>GitHub access was revoked or expired. Reconnect to continue automating.</p>
+  <% end %>
+
+  <p>
+    <%= link_to "Reconnect", authorize_settings_github_connection_path %>
+    &middot;
+    <%= button_to "Disconnect", settings_github_connection_path, method: :delete, class: "nav-link-button" %>
+  </p>
+<% else %>
+  <p>Connect your GitHub account to select a repository for automation.</p>
+  <%= link_to "Connect GitHub", authorize_settings_github_connection_path, class: "button" %>
+<% end %>
+
+<p><%= link_to "Back to setup", settings_automation_config_path %></p>
