@@ -38,7 +38,7 @@ group :development, :test do
   gem "debug", platforms: %i[mri windows], require: "debug/prelude"
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
-  gem "brakeman", "~> 6.2", require: false
+  gem "brakeman", "~> 8.0", require: false
 
   gem "rubocop", "~> 1.69", require: false
   gem "rubocop-rails", "~> 2.27", require: false
